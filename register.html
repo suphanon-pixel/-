@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมัครสมาชิก | Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #020617, #172554, #312e81);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    background: #111827;
+    border: 1px solid #6366f1;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #6366f155;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #06b6d4, #9333ea);
+    font-size: 28px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    margin-bottom: 10px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #1e293b;
+    color: white;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 8px #6366f155;
+}
+
+input.invalid {
+    border-color: #fb7185;
+}
+
+input.valid {
+    border-color: #34d399;
+}
+
+.hint {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+    color: #94a3b8;
+}
+
+.error {
+    color: #fb7185;
+}
+
+.success {
+    color: #34d399;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #818cf8;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    width: auto;
+    padding: 5px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.confirm {
+    background: linear-gradient(100deg, #0891b2, #6366f1, #9333ea);
+    color: white;
+}
+
+.cancel {
+    background: #334155;
+    color: white;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.footer a {
+    color: #818cf8;
+    text-decoration: none;
+}
+
+/* หน้าสมัครสมาชิกสำเร็จ */
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, .85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.success-box {
+    width: 100%;
+    max-width: 370px;
+    padding: 35px 25px;
+    text-align: center;
+    background: #111827;
+    border: 1px solid #34d399;
+    border-radius: 20px;
+    box-shadow: 0 0 35px #10b98144;
+    animation: popup .4s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #064e3b;
+    color: #34d399;
+    font-size: 40px;
+    border: 2px solid #34d399;
+}
+
+.success-box h2 {
+    color: #34d399;
+    margin-bottom: 10px;
+}
+
+.success-box p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.success-user {
+    color: #818cf8;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.countdown {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.login-now {
+    width: 100%;
+    background: linear-gradient(100deg, #0891b2, #6366f1, #9333ea);
+    color: white;
+    padding: 13px;
+}
+
+@media(max-width:420px) {
+    .container {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">✦</div>
+
+    <h2>สมัครสมาชิก</h2>
+    <p class="subtitle">CREATE YOUR ACCOUNT</p>
+
+    <form id="registerForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>ชื่อ</label>
+                <input type="text" id="firstName"
+                placeholder="ชื่อจริง" required>
+            </div>
+
+            <div class="field">
+                <label>นามสกุล</label>
+                <input type="text" id="lastName"
+                placeholder="นามสกุล" required>
+            </div>
+
+            <div class="field">
+                <label>อายุ</label>
+                <input type="number" id="age"
+                min="1" max="120" placeholder="อายุ" required>
+            </div>
+
+            <div class="field">
+                <label>เบอร์โทร</label>
+                <input type="tel" id="phone"
+                pattern="[0-9]{9,10}"
+                maxlength="10" placeholder="08xxxxxxxx" required>
+            </div>
+
+            <div class="field full">
+                <label>อีเมล</label>
+                <input type="email" id="email"
+                placeholder="example@email.com" required>
+                <small class="hint" id="emailMsg"></small>
+            </div>
+
+            <div class="field full">
+                <label>Username</label>
+                <input type="text" id="username"
+                minlength="3" maxlength="20"
+                placeholder="ตั้งชื่อผู้ใช้" required>
+                <small class="hint" id="usernameMsg">
+                    ใช้อย่างน้อย 3 ตัวอักษร
+                </small>
+            </div>
+
+            <div class="field full">
+                <label>Password</label>
+                <div class="password-box">
+                    <input type="password" id="password"
+                    minlength="6"
+                    placeholder="อย่างน้อย 6 ตัวอักษร" required>
+
+                    <button type="button"
+                    class="show-password"
+                    onclick="togglePassword('password',this)">
+                        แสดง
+                    </button>
+                </div>
+                <small class="hint" id="passwordMsg">
+                    รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร
+                </small>
+            </div>
+
+            <div class="field full">
+                <label>ยืนยัน Password</label>
+                <div class="password-box">
+                    <input type="password" id="confirmPassword"
+                    placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+
+                    <button type="button"
+                    class="show-password"
+                    onclick="togglePassword('confirmPassword',this)">
+                        แสดง
+                    </button>
+                </div>
+                <small class="hint" id="confirmMsg"></small>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="confirm" id="submitBtn">
+                สมัครสมาชิก
+            </button>
+
+            <button type="button" class="cancel"
+            onclick="location.href='index.html'">
+                ยกเลิก
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="footer">
+        มีบัญชีอยู่แล้ว?
+        <a href="login.html">เข้าสู่ระบบ</a>
+    </div>
+
+</div>
+
+<!-- หน้าต่างสมัครสำเร็จ -->
+<div class="success-overlay" id="successOverlay">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>สมัครสมาชิกสำเร็จ!</h2>
+
+        <p>ยินดีต้อนรับเข้าสู่ระบบสมาชิก</p>
+
+        <div class="success-user" id="successUsername"></div>
+
+        <p>บัญชีของคุณพร้อมใช้งานแล้ว</p>
+
+        <div class="countdown">
+            กำลังไปหน้าเข้าสู่ระบบใน
+            <span id="countdown">3</span> วินาที
+        </div>
+
+        <button class="login-now"
+        onclick="location.href='login.html'">
+            เข้าสู่ระบบทันที →
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registerForm");
+const username = document.getElementById("username");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+const submitBtn = document.getElementById("submitBtn");
+
+// อ่านข้อมูลสมาชิก
+function getUsers() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("portfolioUsers") || "[]"
+        );
+        return Array.isArray(data) ? data : [];
+    } catch {
+        return [];
+    }
+}
+
+// แสดง / ซ่อน Password
+function togglePassword(id, button) {
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "ซ่อน";
+    } else {
+        input.type = "password";
+        button.textContent = "แสดง";
+    }
+}
+
+// แสดงข้อความ
+function showMessage(input, msg, text, type) {
+    input.classList.remove("valid", "invalid");
+    msg.classList.remove("success", "error");
+
+    if (type) {
+        input.classList.add(type);
+        msg.classList.add(type);
+    }
+
+    msg.textContent = text;
+}
+
+// ตรวจสอบ Username
+function checkUsername() {
+
+    let value = username.value.trim();
+
+    if (value.length < 3) {
+        showMessage(username,
+            document.getElementById("usernameMsg"),
+            "✖ Username ต้องมีอย่างน้อย 3 ตัวอักษร",
+            "invalid"
+        );
+        return false;
+    }
+
+    if (!/^[a-zA-Z0-9_]+$/.test(value)) {
+        showMessage(username,
+            document.getElementById("usernameMsg"),
+            "✖ ใช้ภาษาอังกฤษ ตัวเลข และ _ เท่านั้น",
+            "invalid"
+        );
+        return false;
+    }
+
+    let exists = getUsers().some(u =>
+        (u.username || "").trim().toLowerCase()
+        === value.toLowerCase()
+    );
+
+    if (exists) {
+        showMessage(username,
+            document.getElementById("usernameMsg"),
+            "✖ Username นี้มีผู้ใช้งานแล้ว!",
+            "invalid"
+        );
+        return false;
+    }
+
+    showMessage(username,
+        document.getElementById("usernameMsg"),
+        "✓ Username สามารถใช้งานได้",
+        "valid"
+    );
+
+    return true;
+}
+
+// ตรวจสอบอีเมลซ้ำ
+function checkEmail() {
+
+    let value = email.value.trim().toLowerCase();
+
+    let exists = getUsers().some(u =>
+        (u.email || "").trim().toLowerCase() === value
+    );
+
+    if (exists) {
+        showMessage(email,
+            document.getElementById("emailMsg"),
+            "✖ อีเมลนี้ถูกใช้ไปแล้ว",
+            "invalid"
+        );
+        return false;
+    }
+
+    showMessage(email,
+        document.getElementById("emailMsg"),
+        "✓ อีเมลสามารถใช้งานได้",
+        "valid"
+    );
+
+    return true;
+}
+
+// ตรวจสอบ Password
+function checkPassword() {
+
+    const msg = document.getElementById("passwordMsg");
+
+    if (password.value.length < 6) {
+        showMessage(password, msg,
+            "✖ Password ต้องมีอย่างน้อย 6 ตัวอักษร",
+            "invalid"
+        );
+        return false;
+    }
+
+    showMessage(password, msg,
+        "✓ Password ผ่านเงื่อนไข",
+        "valid"
+    );
+
+    return true;
+}
+
+// ตรวจสอบยืนยัน Password
+function checkConfirm() {
+
+    const msg = document.getElementById("confirmMsg");
+
+    if (!confirmPassword.value) {
+        showMessage(confirmPassword, msg, "", "");
+        return false;
+    }
+
+    if (password.value !== confirmPassword.value) {
+        showMessage(confirmPassword, msg,
+            "✖ Password ไม่ตรงกัน",
+            "invalid"
+        );
+        return false;
+    }
+
+    showMessage(confirmPassword, msg,
+        "✓ Password ตรงกัน",
+        "valid"
+    );
+
+    return true;
+}
+
+// ตรวจสอบเบอร์โทรซ้ำ
+function checkPhone() {
+
+    const phone = document.getElementById("phone");
+    const value = phone.value.trim();
+
+    const exists = getUsers().some(u =>
+        (u.phone || "").trim() === value
+    );
+
+    if (exists) {
+        alert("เบอร์โทรนี้ถูกใช้สมัครสมาชิกแล้ว");
+        phone.focus();
+        return false;
+    }
+
+    return true;
+}
+
+// ตรวจสอบขณะพิมพ์
+username.addEventListener("input", checkUsername);
+email.addEventListener("input", checkEmail);
+
+password.addEventListener("input", () => {
+    checkPassword();
+
+    if (confirmPassword.value) {
+        checkConfirm();
+    }
+});
+
+confirmPassword.addEventListener("input", checkConfirm);
+
+// สมัครสมาชิก
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    if (!checkUsername()) {
+        username.focus();
+        return;
+    }
+
+    if (!checkEmail()) {
+        email.focus();
+        return;
+    }
+
+    if (!checkPassword()) {
+        password.focus();
+        return;
+    }
+
+    if (!checkConfirm()) {
+        confirmPassword.focus();
+        return;
+    }
+
+    if (!checkPhone()) return;
+
+    const users = getUsers();
+
+    // ตรวจสอบ Username และอีเมลซ้ำอีกครั้ง
+    if (users.some(u =>
+        (u.username || "").trim().toLowerCase()
+        === username.value.trim().toLowerCase()
+    )) {
+        checkUsername();
+        username.focus();
+        return;
+    }
+
+    if (users.some(u =>
+        (u.email || "").trim().toLowerCase()
+        === email.value.trim().toLowerCase()
+    )) {
+        checkEmail();
+        email.focus();
+        return;
+    }
+
+    // สร้างข้อมูลสมาชิก
+    const user = {
+        firstName: document.getElementById("firstName").value.trim(),
+        lastName: document.getElementById("lastName").value.trim(),
+        age: document.getElementById("age").value,
+        phone: document.getElementById("phone").value.trim(),
+        email: email.value.trim(),
+        username: username.value.trim(),
+        password: password.value
+    };
+
+    // บันทึกข้อมูล
+    users.push(user);
+
+    localStorage.setItem(
+        "portfolioUsers",
+        JSON.stringify(users)
+    );
+
+    // ปิดปุ่มสมัคร
+    submitBtn.disabled = true;
+    submitBtn.textContent = "สมัครสำเร็จ";
+
+    // แสดงหน้าสมัครสำเร็จ
+    document.getElementById("successUsername").textContent =
+        "@" + user.username;
+
+    document.getElementById("successOverlay").style.display = "flex";
+
+    // นับถอยหลัง 3 วินาที
+    let seconds = 3;
+
+    const timer = setInterval(function() {
+
+        seconds--;
+
+        document.getElementById("countdown").textContent = seconds;
+
+        if (seconds <= 0) {
+            clearInterval(timer);
+            location.href = "login.html";
+        }
+
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>

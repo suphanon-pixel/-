@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เข้าสู่ระบบ | Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: linear-gradient(135deg, #020617, #172554, #312e81);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    background: #111827;
+    border: 1px solid #6366f1;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #6366f155;
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: linear-gradient(135deg, #06b6d4, #9333ea);
+    font-size: 30px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #1e293b;
+    color: white;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 8px #6366f155;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #818cf8;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 5px;
+    width: auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.confirm {
+    background: linear-gradient(100deg, #0891b2, #6366f1, #9333ea);
+    color: white;
+}
+
+.cancel {
+    background: #334155;
+    color: white;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.error-message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #7f1d1d33;
+    border: 1px solid #fb7185;
+    color: #fda4af;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.footer a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Popup เข้าสู่ระบบสำเร็จ */
+.success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, .85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.success-box {
+    width: 100%;
+    max-width: 370px;
+    padding: 35px 25px;
+    text-align: center;
+    background: #111827;
+    border: 1px solid #34d399;
+    border-radius: 20px;
+    box-shadow: 0 0 35px #10b98144;
+    animation: popup .4s ease;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #064e3b;
+    color: #34d399;
+    font-size: 40px;
+    border: 2px solid #34d399;
+}
+
+.success-box h2 {
+    color: #34d399;
+}
+
+.success-box p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.success-user {
+    color: #818cf8;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.countdown {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.home-now {
+    width: 100%;
+    background: linear-gradient(100deg, #0891b2, #6366f1, #9333ea);
+    color: white;
+}
+
+@media(max-width:420px) {
+    .container {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">✦</div>
+
+    <h2>เข้าสู่ระบบ</h2>
+    <p class="subtitle">WELCOME BACK TO PORTFOLIO</p>
+
+    <form id="loginForm">
+
+        <div class="field">
+            <label>Username</label>
+            <input type="text" id="username"
+            placeholder="กรอก Username" required>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+
+            <div class="password-box">
+                <input type="password" id="password"
+                placeholder="กรอก Password" required>
+
+                <button type="button"
+                class="show-password"
+                onclick="togglePassword()">
+                    แสดง
+                </button>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            Username หรือ Password ไม่ถูกต้อง
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="confirm" id="loginBtn">
+                เข้าสู่ระบบ
+            </button>
+
+            <button type="button" class="cancel"
+            onclick="location.href='index.html'">
+                ยกเลิก
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="footer">
+        ยังไม่มีบัญชี?
+        <a href="register.html">สมัครสมาชิก</a>
+    </div>
+
+</div>
+
+<!-- Popup เข้าสู่ระบบสำเร็จ -->
+<div class="success-overlay" id="successOverlay">
+
+    <div class="success-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>เข้าสู่ระบบสำเร็จ!</h2>
+
+        <p>ยินดีต้อนรับกลับเข้าสู่เว็บไซต์</p>
+
+        <div class="success-user" id="successUsername"></div>
+
+        <p>คุณเข้าสู่ระบบเรียบร้อยแล้ว</p>
+
+        <div class="countdown">
+            กำลังกลับหน้าหลักใน
+            <span id="countdown">3</span> วินาที
+        </div>
+
+        <button class="home-now"
+        onclick="location.href='index.html'">
+            กลับหน้าหลักทันที →
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// อ่านข้อมูลสมาชิก
+function getUsers() {
+    try {
+        const data = JSON.parse(
+            localStorage.getItem("portfolioUsers") || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch {
+        return [];
+    }
+}
+
+// แสดง / ซ่อน Password
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.querySelector(".show-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "ซ่อน";
+    } else {
+        password.type = "password";
+        button.textContent = "แสดง";
+    }
+}
+
+// ระบบเข้าสู่ระบบ
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    const users = getUsers();
+
+    // ตรวจสอบ Username และ Password
+    const found = users.find(user =>
+        (user.username || "").toLowerCase() === username.toLowerCase()
+        &&
+        user.password === password
+    );
+
+    const errorMessage = document.getElementById("errorMessage");
+
+    if (found) {
+
+        // ซ่อนข้อความผิดพลาด
+        errorMessage.style.display = "none";
+
+        // แสดง Popup สำเร็จ
+        document.getElementById("successUsername").textContent =
+            "@" + found.username;
+
+        document.getElementById("successOverlay").style.display = "flex";
+
+        // ปิดปุ่มเข้าสู่ระบบ
+        const loginBtn = document.getElementById("loginBtn");
+        loginBtn.disabled = true;
+
+        // นับถอยหลัง 3 วินาที
+        let seconds = 3;
+
+        const timer = setInterval(function() {
+
+            seconds--;
+
+            document.getElementById("countdown").textContent = seconds;
+
+            if (seconds <= 0) {
+
+                clearInterval(timer);
+
+                location.href = "index.html";
+            }
+
+        }, 1000);
+
+    } else {
+
+        // แสดงข้อความเมื่อเข้าสู่ระบบไม่สำเร็จ
+        errorMessage.style.display = "block";
+
+        document.getElementById("password").value = "";
+
+        document.getElementById("password").focus();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

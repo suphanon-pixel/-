@@ -1,0 +1,115 @@
+<!DOCTYPE html> 
+<html lang="th"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>แฟ้มสะสมผลงาน (Portfolio)</title> 
+    <style> 
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; } 
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; padding-bottom: 60px; } 
+        header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 40px 20px; text-align: center; position: relative; } 
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; } 
+        .nav-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 20px; } 
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; background-color: white; color: #2c3e50; text-decoration: none; border-radius: 25px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s ease; } 
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); background-color: #ecf0f1; } 
+        .btn-school { background-color: #e74c3c; color: white; } 
+        .btn-school:hover { background-color: #c0392b; } 
+        .logo-img { width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; object-fit: cover; } 
+        .container { max-width: 800px; margin: 30px auto; padding: 0 20px; } 
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; } 
+        .card h2 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 8px; margin-bottom: 20px; font-size: 1.8rem; } 
+        
+        /* เพิ่มเติมส่วนจัดการรูปภาพโปรไฟล์แบบสี่เหลี่ยม */
+        .profile-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .profile-img {
+            width: 140px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px; /* สี่เหลี่ยมมุมโค้งมนเล็กน้อย (ถ้าอยากให้เป็นสี่เหลี่ยมจัตุรัสเป๊ะๆ ปรับ height ให้เท่ากับ width) */
+            border: 3px solid #3498db;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .profile-info { display: flex; flex-direction: column; gap: 10px; flex: 1; } 
+        .info-item strong { color: #34495e; display: inline-block; width: 120px; } 
+
+        .education-timeline { position: relative; padding-left: 20px; border-left: 2px solid #3498db; } 
+        .edu-item { margin-bottom: 20px; position: relative; } 
+        .edu-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; background-color: #3498db; border-radius: 50%; border: 2px solid white; } 
+        .edu-year { font-weight: bold; color: #3498db; } 
+        .edu-school { font-weight: bold; font-size: 1.1rem; } 
+        .hobby-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; } 
+        .hobby-item { background-color: #ecf0f1; padding: 15px; border-radius: 8px; text-align: center; font-weight: 500; color: #2c3e50; } 
+        .floating-home { position: fixed; bottom: 20px; right: 20px; background-color: #3498db; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: all 0.3s ease; z-index: 1000; } 
+        .floating-home:hover { transform: scale(1.1); background-color: #2980b9; } 
+    </style> 
+</head> 
+<body> 
+    <header> 
+        <h1>แฟ้มสะสมผลงานส่วนตัว</h1> 
+        <p>ยินดีต้อนรับสู่หน้ารวบรวมข้อมูลประวัติและการศึกษา</p> 
+        <div class="nav-buttons"> 
+            <a href="index.html" class="btn">🏠 หน้าหลัก</a> 
+            <a href="https://www.facebook.com/akhk.school/?locale=th_TH" target="_blank" class="btn btn-school"> 
+                <img src=""> โรงเรียนบ้านชุมแสง 
+            </a> 
+        </div> 
+    </header> 
+
+    <div class="container"> 
+        <!-- 1. ประวัติส่วนตัว --> 
+        <section class="card"> 
+            <h2>👤 ประวัติส่วนตัว</h2> 
+            <div class="profile-container">
+                <!-- ใส่ลิงก์หรือชื่อไฟล์รูปภาพตรง src="..." -->
+                <img src="https://media.discordapp.net/attachments/1569625016218292326/1569625251636056114/17816663515842.jpg?ex=6af422ee&is=6af2d16e&hm=d7f339faf4574e919e81ff81e3c3ea9e3596c3e11ff3352025f06a0690d0e219&=&format=webp&width=596&height=768" alt="รูปโปรไฟล์" class="profile-img">
+                <div class="profile-info"> 
+                    <div class="info-item"><strong>ชื่อ-นามสกุล:</strong> นายธนธรณ์ ยิ้มแพร</div> 
+                    <div class="info-item"><strong>ชื่อเล่น:</strong> จั๊ม</div> 
+                    <div class="info-item"><strong>วันเกิด:</strong> 14 มกราคม 2551</div> 
+                    <div class="info-item"><strong>อีเมล:</strong> somchay.d@email.com</div> 
+                    <div class="info-item"><strong>คติพจน์:</strong> ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น</div> 
+                </div> 
+            </div>
+        </section> 
+
+        <!-- 2. ประวัติการศึกษา --> 
+        <section class="card"> 
+            <h2>🎓 ประวัติการศึกษา</h2> 
+            <div class="education-timeline"> 
+                <div class="edu-item"> 
+                    <div class="edu-year">2566 - ปัจจุบัน</div> 
+                    <div class="edu-school">วิทยาลัยเทคนิคนครสวรรค์</div> 
+                    <p>สาขาเทคโนโลยีคอมพิวเตอร์</p> 
+                </div> 
+                <div class="edu-item"> 
+                    <div class="edu-year">2563 - 2565</div> 
+                    <div class="edu-school">โรงเรียนชุมแชงชนูทิศ</div> 
+                    <p>จบการศึกษาด้วยผลการเรียนเฉลี่ยยอดเยี่ยม</p> 
+                </div> 
+                <div class="edu-item"> 
+                    <div class="edu-year">2557 - 2562</div> 
+                    <div class="edu-school">โรงเรียนท่าไม้</div> 
+                    <p>หลักสูตรประถมศึกษาภาคบังคับ</p> 
+                </div> 
+            </div> 
+        </section> 
+
+        <!-- 3. งานอดิเรก --> 
+        <section class="card"> 
+            <h2>🎸 งานอดิเรกและความสนใจ</h2> 
+            <div class="hobby-list"> 
+                <div class="hobby-item">💻 เขียนโปรแกรม / พัฒนาเว็บ</div> 
+                <div class="hobby-item">📚 อ่านหนังสือ</div> 
+                <div class="hobby-item">📱 ชอบเล่นเกม</div> 
+            </div> 
+        </section> 
+    </div> 
+
+    <a href="index.html" class="floating-home" title="กลับหน้าหลัก">🏠</a> 
+</body> 
+</html>

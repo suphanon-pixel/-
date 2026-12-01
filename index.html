@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.top-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    max-width: 650px;
+    margin: 0 auto 20px;
+}
+
+.top-buttons a {
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: #2563eb;
+    font-size: 14px;
+}
+
+.top-buttons .register {
+    background: #7c3aed;
+}
+
+.container {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #0002;
+}
+
+.logo {
+    width: 120px;
+}
+
+h1 {
+    color: #1e3a8a;
+}
+
+.portfolio-title {
+    font-size: 30px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.member {
+    padding: 20px;
+    border: 2px solid #bfdbfe;
+    border-radius: 15px;
+    margin-top: 18px;
+    background: #f8fafc;
+    transition: 0.3s;
+}
+
+.member:hover {
+    background: #dbeafe;
+    transform: translateY(-3px);
+}
+
+.member img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 10px #0003;
+    margin-bottom: 12px;
+}
+
+.member a {
+    text-decoration: none;
+    color: #1e3a8a;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.member a:hover {
+    color: #7c3aed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-buttons">
+    <a href="register.html" class="register">สมัครสมาชิก</a>
+    <a href="login.html">เข้าสู่ระบบ</a>
+</div>
+
+<div class="container">
+
+    <img src="https://www.nkstec.ac.th/logo.png"
+         class="logo" alt="โลโก้วิทยาลัย">
+
+    <h1>วิทยาลัยเทคนิคนครสวรรค์</h1>
+
+    <div class="portfolio-title">PORTFOLIO</div>
+
+    <p>แฟ้มสะสมผลงานและประวัติส่วนตัว</p>
+
+    <h2>สมาชิก</h2>
+
+    <!-- สมาชิกคนที่ 1 -->
+    <div class="member">
+        <a href="portfolio1.html">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiaV9ZvPQCGKUON_2EYSAJNDBL_Yrd7O9Aj-cdYawVdA&s=10"
+                 alt="นายธนธรณ์ ยิ้มแพร">
+            <span>1. นายธนธรณ์ ยิ้มแพร</span>
+        </a>
+    </div>
+
+    <!-- สมาชิกคนที่ 2 -->
+    <div class="member">
+        <a href="portfolio2.html">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy-hLYCaqIAg8Nb0QFJMcsfNmAPvsOWGZi3Y_KaKi7lg&s=10"
+                 alt="นางสาวสโรชา จันทร์ปรี">
+            <span>2. นางสาวสโรชา จันทร์ปรี</span>
+        </a>
+    </div>
+
+    <!-- สมาชิกคนที่ 3 -->
+    <div class="member">
+        <a href="portfolio3.html">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS5YBRUAf_dwZ6QVRHzbgrGXmiVePTAI4k6kMz3QUnoQ&s=10"
+                 alt="นายสุภานน กล้าเกษตรวิทย์">
+            <span>3. นายสุภานน กล้าเกษตรวิทย์</span>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
